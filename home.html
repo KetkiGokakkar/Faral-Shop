@@ -1,0 +1,16 @@
+<h2>Menu</h2>
+<p>
+    <a href="/order/">Place an Order</a>
+</p>
+<ul>
+    {% for product in products %}
+        <li>
+            <strong>{{ product.name }}</strong> -
+            ₹{{ product.price }}
+            <br>
+            {{ product.description }}
+        </li>
+    {% empty %}
+        <li>No products available right now.</li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Place Order</title>
+</head>
+<body>
+    <h1>Place Your Order</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <h2>Select Items</h2>
+
+        {% for product in products %}
+            <div>
+                <strong>{{ product.name }}</strong>
+                <p>{{ product.description }}</p>
+                <p>₹{{ product.price }}</p>
+
+                <label>Quantity:</label>
+                <input type="number" name="quantity_{{ product.id }}" min="0" value="0">
+            </div>
+
+            <hr>
+        {% endfor %}
+
+        <button type="submit">Place Order</button>
+    </form>
+
+    <p>
+        <a href="/">Back to Menu</a>
+    </p>
+</body>
+</html>
